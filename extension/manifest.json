@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Caption Translator",
+  "version": "1.0",
+  "description": "Extracts and translates YouTube captions interactively.",
+  "permissions": ["storage"],
+  "host_permissions": ["*://*.youtube.com/*", "https://uniproject-k69g.onrender.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["ui/overlay.js", "ui/tooltip.js", "core/state.js", "core/normalizer.js", "core/sync.js", "extractor/youtube.js", "interaction/clickHandler.js", "utils/dom.js", "utils/observer.js"],
+      "matches": ["*://*.youtube.com/*"]
+    }
+  ]
+}
